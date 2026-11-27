@@ -82,6 +82,24 @@ p.save_template("btn_send.png", x, y, w, h)   # 从当前屏幕截一块存成�
 - 运行时的截图、日志（含页面文字，可能包含聊天记录）默认写到 `logs/`、`cache/` 和系统临时目录，已在 `.gitignore` 中排除。
 - 如果要把日志分享给别人，先自己过一遍内容。
 
+## 依赖与出处
+
+这个仓库的代码是自己写的，但下列东西来自公开项目，它们的协议与作者不属于本仓库：
+
+| 依赖 | 版本 | 协议 | 用途 | 在本仓库中的形态 |
+| --- | --- | --- | --- | --- |
+| [uiautomator2](https://github.com/openatx/uiautomator2) | >=3.0.0 | Apache-2.0 | 设备连接、点击/滑动/输入、控件树抓取 | 通过 pip 安装，仅 import 调用，未复制其源码 |
+| [OpenCV](https://github.com/opencv/opencv-python) | >=4.8.0 | Apache-2.0 | 模板匹配（`matchTemplate` + `minMaxLoc`） | 同上，用法参考官方文档的 `Template Matching` 示例 |
+| [NumPy](https://github.com/numpy/numpy) | >=1.24.0 | BSD-3-Clause | 截图数组运算 | 同上 |
+
+技术思路层面的来源（代码非复制）：
+
+- 用 `dumpsys window` 的 `mCurrentFocus` 判断前台，替代 `app_current()` 的误报——Android 平台自带的调试命令，社区 issue 里被反复提及的已知问题。
+- "控件树优先、视觉兜底"的分层，是 Android 自动化领域的常见做法，非本仓库首创。
+- `[x1,y1][x2,y2]` 的 bounds 字符串格式来自 Android UIAutomator 的节点描述，本仓库只做了字符串解析。
+
+MIT License **仅覆盖本仓库自有代码**，第三方依赖各自遵循上表协议。
+
 ## License
 
 MIT

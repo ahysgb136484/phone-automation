@@ -1,3 +1,6 @@
+# Apache-2.0  https://github.com/openatx/uiautomator2
 uiautomator2>=3.0.0
+# Apache-2.0  https://github.com/opencv/opencv-python
 opencv-python>=4.8.0
+# BSD-3-Clause  https://github.com/numpy/numpy
 numpy>=1.24.0
